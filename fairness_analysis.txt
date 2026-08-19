@@ -1,0 +1,29 @@
+FAIRNESS ANALYSIS: German Credit by foreign_worker
+  foreign_worker=0: foreign worker (majority, ~96%)
+  foreign_worker=1: non-foreign worker (minority, ~4%)
+
+  Model                   Group  Size Thresh Def% Learned Def%  Model Acc  Human Acc
+  ---------------------- ------ ----- ----------- ------------ ---------- ----------
+  Gradient Boosting      foreign    96       7.8%        5.1%     0.774     0.705
+  Gradient Boosting      non-for     4       5.0%       15.8%     0.925     0.925
+
+  Logistic (L1)          foreign    96      12.3%        7.4%     0.756     0.705
+  Logistic (L1)          non-for     4       3.3%       10.8%     0.892     0.925
+
+  Logistic (L2)          foreign    96      12.0%        8.1%     0.757     0.705
+  Logistic (L2)          non-for     4       0.0%       10.8%     0.925     0.925
+
+  Random Forest          foreign    96      12.6%        7.0%     0.761     0.705
+  Random Forest          non-for     4       7.5%       15.8%     0.867     0.925
+
+  k-NN                   foreign    96      11.6%        5.5%     0.749     0.705
+  k-NN                   non-for     4       0.0%        0.0%     0.925     0.925
+
+  DEFERRAL RATE DISPARITY (non-foreign minus foreign):
+  Model                   Thresh Gap  Learned Gap
+  ---------------------- ----------- ------------
+  Gradient Boosting           -2.8%      +10.8%
+  Logistic (L1)               -8.9%       +3.5%
+  Logistic (L2)              -12.0%       +2.7%
+  Random Forest               -5.1%       +8.9%
+  k-NN                       -11.6%       -5.5%

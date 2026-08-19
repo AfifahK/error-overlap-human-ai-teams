@@ -1,0 +1,160 @@
+STATISTICAL SIGNIFICANCE REPORT
+10-fold stratified CV, seed=42
+Tests: Wilcoxon signed-rank, paired t-test, Nadeau-Bengio corrected t-test
+
+======================================================================
+  STATISTICAL SIGNIFICANCE: Heart Disease
+======================================================================
+
+  Best by standalone accuracy:    Logistic (L1) (0.822)
+  Best by learned deferral team:  Gradient Boosting (0.849)
+
+  Per-model mean +/- std (10-fold CV):
+  Model                        Standalone          Overlap      Oracle Team      Thresh Team     Learned Team
+  ---------------------- ---------------- ---------------- ---------------- ---------------- ----------------
+  Logistic (L1)          0.822+/-0.080  0.506+/-0.190  0.865+/-0.083  0.849+/-0.086  0.825+/-0.044
+  Logistic (L2)          0.818+/-0.082  0.544+/-0.185  0.859+/-0.082  0.842+/-0.082  0.825+/-0.050
+  k-NN                   0.815+/-0.076  0.462+/-0.170  0.872+/-0.077  0.849+/-0.082  0.825+/-0.047
+  Random Forest          0.812+/-0.084  0.513+/-0.210  0.862+/-0.087  0.845+/-0.102  0.832+/-0.047
+  Gradient Boosting      0.808+/-0.068  0.474+/-0.160  0.872+/-0.061  0.831+/-0.074  0.849+/-0.064
+
+  KEY COMPARISON: Logistic (L1) (best acc) vs Gradient Boosting (best team)
+    Per-fold diffs (best_team - best_acc): [ 0.      0.1     0.0667  0.0667 -0.0333 -0.0333  0.      0.      0.0345
+  0.0345]
+    Mean difference: 0.0236 (2.36 pp)
+    Std of differences: 0.0446
+    Folds best_team wins: 5/10
+    Folds best_acc wins:  2/10
+    Ties: 3/10
+
+    Wilcoxon signed-rank test:
+      W = 3.0, p = 0.0781 (n.s.)
+
+    Paired t-test (uncorrected):
+      t = 1.669, p = 0.1294 (n.s.)
+
+    Nadeau-Bengio corrected paired t-test:
+      t = 1.157, p = 0.2772 (n.s.)
+      (n_train=268, n_test=29)
+
+  ALL PAIRWISE (learned deferral team acc, Wilcoxon):
+  Model A                Model B                 Mean Diff   W-stat    p-val   Sig
+  ---------------------- ---------------------- ---------- -------- -------- -----
+  Gradient Boosting      Random Forest             +0.0168      6.5   0.2969      
+  Gradient Boosting      Logistic (L1)             +0.0236      3.0   0.0781      
+  Gradient Boosting      k-NN                      +0.0236      6.0   0.1094      
+  Gradient Boosting      Logistic (L2)             +0.0238      2.0   0.0469     *
+  Random Forest          Logistic (L1)             +0.0068     18.0   1.0000      
+  Random Forest          k-NN                      +0.0068     <6nz      n/a      
+  Random Forest          Logistic (L2)             +0.0070     <6nz      n/a      
+  Logistic (L1)          k-NN                      +0.0000      9.0   0.8438      
+  Logistic (L1)          Logistic (L2)             +0.0002     12.0   0.8125      
+  k-NN                   Logistic (L2)             +0.0002     <6nz      n/a      
+
+  CORRELATION: overlap vs oracle team gain (n=5, low power)
+    Pearson r = -0.864, p = 0.0587
+    Spearman rho = -0.800, p = 0.1041
+
+======================================================================
+  STATISTICAL SIGNIFICANCE: German Credit
+======================================================================
+
+  Best by standalone accuracy:    Gradient Boosting (0.779)
+  Best by learned deferral team:  Random Forest (0.754)
+
+  Per-model mean +/- std (10-fold CV):
+  Model                        Standalone          Overlap      Oracle Team      Thresh Team     Learned Team
+  ---------------------- ---------------- ---------------- ---------------- ---------------- ----------------
+  Gradient Boosting      0.779+/-0.036  0.474+/-0.095  0.833+/-0.038  0.785+/-0.034  0.736+/-0.040
+  Random Forest          0.765+/-0.045  0.488+/-0.075  0.825+/-0.035  0.777+/-0.035  0.754+/-0.052
+  Logistic (L2)          0.763+/-0.032  0.461+/-0.069  0.831+/-0.030  0.772+/-0.026  0.724+/-0.037
+  Logistic (L1)          0.761+/-0.029  0.451+/-0.086  0.833+/-0.036  0.770+/-0.025  0.730+/-0.042
+  k-NN                   0.755+/-0.026  0.513+/-0.068  0.816+/-0.027  0.766+/-0.030  0.747+/-0.029
+
+  KEY COMPARISON: Gradient Boosting (best acc) vs Random Forest (best team)
+    Per-fold diffs (best_team - best_acc): [ 0.07  0.03 -0.04  0.03  0.03  0.02 -0.02  0.02  0.04  0.  ]
+    Mean difference: 0.0180 (1.80 pp)
+    Std of differences: 0.0312
+    Folds best_team wins: 7/10
+    Folds best_acc wins:  2/10
+    Ties: 1/10
+
+    Wilcoxon signed-rank test:
+      W = 9.0, p = 0.1289 (n.s.)
+
+    Paired t-test (uncorrected):
+      t = 1.824, p = 0.1014 (n.s.)
+
+    Nadeau-Bengio corrected paired t-test:
+      t = 1.256, p = 0.2408 (n.s.)
+      (n_train=900, n_test=100)
+
+  ALL PAIRWISE (learned deferral team acc, Wilcoxon):
+  Model A                Model B                 Mean Diff   W-stat    p-val   Sig
+  ---------------------- ---------------------- ---------- -------- -------- -----
+  Random Forest          k-NN                      +0.0070     23.0   0.6953      
+  Random Forest          Gradient Boosting         +0.0180      9.0   0.1289      
+  Random Forest          Logistic (L1)             +0.0240      4.5   0.0391     *
+  Random Forest          Logistic (L2)             +0.0300      2.0   0.0117     *
+  k-NN                   Gradient Boosting         +0.0110     14.0   0.3594      
+  k-NN                   Logistic (L1)             +0.0170     10.0   0.0840      
+  k-NN                   Logistic (L2)             +0.0230      2.5   0.0391     *
+  Gradient Boosting      Logistic (L1)             +0.0060     10.0   0.5781      
+  Gradient Boosting      Logistic (L2)             +0.0120     12.0   0.1309      
+  Logistic (L1)          Logistic (L2)             +0.0060      8.0   0.3750      
+
+  CORRELATION: overlap vs oracle team gain (n=5, low power)
+    Pearson r = -0.579, p = 0.3060
+    Spearman rho = -0.600, p = 0.2848
+
+======================================================================
+  STATISTICAL SIGNIFICANCE: Breast Cancer
+======================================================================
+
+  Best by standalone accuracy:    Logistic (L2) (0.982)
+  Best by learned deferral team:  Gradient Boosting (0.954)
+
+  Per-model mean +/- std (10-fold CV):
+  Model                        Standalone          Overlap      Oracle Team      Thresh Team     Learned Team
+  ---------------------- ---------------- ---------------- ---------------- ---------------- ----------------
+  Logistic (L2)          0.982+/-0.012  0.215+/-0.206  0.988+/-0.012  0.968+/-0.020  0.951+/-0.018
+  Logistic (L1)          0.968+/-0.022  0.346+/-0.231  0.977+/-0.017  0.963+/-0.015  0.949+/-0.023
+  k-NN                   0.956+/-0.029  0.351+/-0.136  0.974+/-0.017  0.970+/-0.017  0.951+/-0.022
+  Gradient Boosting      0.953+/-0.035  0.332+/-0.218  0.974+/-0.021  0.963+/-0.024  0.954+/-0.026
+  Random Forest          0.951+/-0.028  0.320+/-0.209  0.974+/-0.017  0.963+/-0.024  0.949+/-0.030
+
+  KEY COMPARISON: Logistic (L2) (best acc) vs Gradient Boosting (best team)
+    Per-fold diffs (best_team - best_acc): [-0.0175  0.      0.     -0.0175  0.0175  0.0175  0.      0.      0.0351
+  0.    ]
+    Mean difference: 0.0035 (0.35 pp)
+    Std of differences: 0.0161
+    Folds best_team wins: 3/10
+    Folds best_acc wins:  2/10
+    Ties: 5/10
+
+    Wilcoxon: too few non-zero diffs (5) for reliable test
+
+    Paired t-test (uncorrected):
+      t = 0.688, p = 0.5086 (n.s.)
+
+    Nadeau-Bengio corrected paired t-test:
+      t = 0.476, p = 0.6455 (n.s.)
+      (n_train=513, n_test=56)
+
+  ALL PAIRWISE (learned deferral team acc, Wilcoxon):
+  Model A                Model B                 Mean Diff   W-stat    p-val   Sig
+  ---------------------- ---------------------- ---------- -------- -------- -----
+  Gradient Boosting      Logistic (L2)             +0.0035     <6nz      n/a      
+  Gradient Boosting      k-NN                      +0.0035     <6nz      n/a      
+  Gradient Boosting      Logistic (L1)             +0.0053      6.5   0.5625      
+  Gradient Boosting      Random Forest             +0.0053      6.5   0.5625      
+  Logistic (L2)          k-NN                      +0.0000     <6nz      n/a      
+  Logistic (L2)          Logistic (L1)             +0.0018     <6nz      n/a      
+  Logistic (L2)          Random Forest             +0.0018     <6nz      n/a      
+  k-NN                   Logistic (L1)             +0.0018     <6nz      n/a      
+  k-NN                   Random Forest             +0.0018     <6nz      n/a      
+  Logistic (L1)          Random Forest             +0.0000     <6nz      n/a      
+
+  CORRELATION: overlap vs oracle team gain (n=5, low power)
+    Pearson r = 0.588, p = 0.2975
+    Spearman rho = 0.100, p = 0.8729
